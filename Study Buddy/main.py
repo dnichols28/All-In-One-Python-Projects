@@ -70,3 +70,34 @@ def give_feedback(user_input):
     if blob.detect_language() == "en" and len(blob.correct().words) < len(blob.words):
         return f"✍️ Suggestion: Did you mean '{blob.correct()}'?"
     return "✅ Your input looks good!"
+# Section 7: Interactive Chatbot Loop
+def start_study_buddy():
+    print("👋 Hi! I'm your AI Study Buddy. Ask me for notes, quiz prep, or explanations. Type 'quit' to exit.\n")
+
+    while True:
+        user_input = input("You: ")
+        if user_input.lower() == "quit":
+            print("📚 Good luck with your studies! Goodbye!")
+            break
+
+        if "note" in user_input.lower():
+            subject = detect_subject(user_input)
+            print(provide_notes(subject))
+        elif "quiz" in user_input.lower():
+            subject = detect_subject(user_input)
+            q, a = quiz_student(subject)
+            if q:
+                print(f"❓ {q}")
+                user_ans = input("Your Answer: ")
+                if user_ans.strip().lower() == a.lower():
+                    print("✅ Correct!")
+                else:
+                    print(f"❌ Incorrect. The correct answer is: {a}")
+            else:
+                print("I don't have quiz questions for that subject.")
+        elif "?" in user_input:
+            print(answer_question(user_input))
+        else:
+            print(give_feedback(user_input))
+
+
