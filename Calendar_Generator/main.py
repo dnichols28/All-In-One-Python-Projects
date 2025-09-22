@@ -66,3 +66,9 @@ def show_calendar(year_str):
     frame.update_idletasks()
     canvas.config(scrollregion=canvas.bbox("all"))
 
+def main():
+    main_window = create_main_window()
+    create_widgets(main_window)
+    main_window.mainloop()
+
+
