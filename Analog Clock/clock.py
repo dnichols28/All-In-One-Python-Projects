@@ -106,3 +106,17 @@ def update_am_pm():
         label.write(am_pm, align="center", font=("Arial", 16, "bold"))
         screen.update()
         time.sleep(60)  # Update every minute
+def start_clock():
+    draw_clock_face()
+
+    # Start threads
+    threading.Thread(target=update_second_hand, daemon=True).start()
+    threading.Thread(target=update_minute_hand, daemon=True).start()
+    threading.Thread(target=update_hour_hand, daemon=True).start()
+    threading.Thread(target=update_am_pm, daemon=True).start()
+
+    screen.mainloop()
+
+# Run the clock
+if __name__ == "__main__":
+    start_clock()
