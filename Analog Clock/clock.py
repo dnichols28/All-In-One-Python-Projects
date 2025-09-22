@@ -36,3 +36,17 @@ def draw_clock_face():
     frame.goto(0, 180)
     frame.color("white")
     frame.write("AM/PM", align="center", font=("Arial", 12, "italic"))
+
+# Global hands
+second_hand = turtle.Turtle()
+minute_hand = turtle.Turtle()
+hour_hand = turtle.Turtle()
+
+for hand in [second_hand, minute_hand, hour_hand]:
+    hand.shape("arrow")
+    hand.speed(0)
+    hand.color("white")
+    hand.pensize(2)
+    hand.penup()
+    hand.goto(0, 0)
+    hand.pendown()
