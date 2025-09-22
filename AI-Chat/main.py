@@ -52,4 +52,30 @@ def provide_feedback(user_input, target_language):
         return "In English, adding 'please' makes requests sound more polite."
     else:
         return "Great job! Your sentence sounds natural."
-    
+
+# Section 6: Interactive Conversation Loop
+
+def start_conversation():
+    print("👋 Welcome to your AI Language Learning Companion!")
+    print("You can practice English or Spanish. Type 'quit' to exit.\n")
+
+    target_language = "English"  # default
+    while True:
+        user_input = input("You: ")
+
+        if user_input.lower() == "quit":
+            print("Goodbye! Keep practicing 🌍")
+            break
+
+        # Detect language preference
+        target_language = detect_language_preference(user_input)
+
+        # Generate AI response
+        response = generate_response(user_input, target_language)
+
+        # Provide feedback
+        feedback = provide_feedback(user_input, target_language)
+
+        print(response)
+        print(f"📝 Feedback: {feedback}\n")
+
