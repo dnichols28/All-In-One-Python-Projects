@@ -61,3 +61,18 @@ def login_screen():
 
     tk.Button(login_window, text="Login", command=check_login).pack(pady=10)
     login_window.mainloop()
+def add_student():
+    df = load_data()
+    name = simpledialog.askstring("Input", "Enter student name:")
+    dob = simpledialog.askstring("Input", "Enter date of birth (YYYY-MM-DD):")
+    address = simpledialog.askstring("Input", "Enter address:")
+    if not name or not dob or not address:
+        messagebox.showwarning("Invalid Input", "All fields are required.")
+        return
+
+    new_roll = 1 if df.empty else int(df["Roll No"].max()) + 1
+    new_student = pd.DataFrame([[new_roll, name, dob, address]],
+                               columns=["Roll No", "Name", "DOB", "Address"])
+    df = pd.concat([df, new_student], ignore_index=True)
+    save_data(df)
+    messagebox.showinfo("Success", f"Student added with Roll No: {new_roll}")
