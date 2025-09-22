@@ -48,3 +48,18 @@ def provide_notes(subject):
         summary = summarizer(notes[subject], max_length=50, min_length=20, do_sample=False)
         return f"📘 Notes on {subject.capitalize()}:\n{summary[0]['summary_text']}"
     return "Sorry, I don't have notes on that subject yet."
+# Section 5: Q&A + Exam Prep
+def answer_question(user_input):
+    """Use QA model to answer based on stored notes."""
+    subject = detect_subject(user_input)
+    if subject and subject in notes:
+        result = qa_model(question=user_input, context=notes[subject])
+        return f"🤔 Answer: {result['answer']}"
+    return "I'm not sure, could you rephrase your question?"
+
+def quiz_student(subject):
+    """Ask a random quiz question from flashcards."""
+    if subject in flashcards:
+        question, answer = random.choice(list(flashcards[subject].items()))
+        return question, answer
+    return None, None
