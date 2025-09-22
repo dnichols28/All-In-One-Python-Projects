@@ -12,3 +12,21 @@ def preprocess_text(text):
     sentences = sent_tokenize(text)
     clean_sentences = [sent.strip() for sent in sentences if len(sent.strip()) > 20]
     return clean_sentences
+def extract_features(sentences):
+    tfidf_vectorizer = TfidfVectorizer(stop_words='english')
+    tfidf_matrix = tfidf_vectorizer.fit_transform(sentences).toarray()
+
+    sentence_lengths = np.array([[len(s.split())] for s in sentences])
+    sentence_positions = np.array([[i / len(sentences)] for i in range(len(sentences))])
+
+    named_entity_counts = []
+    for sent in sentences:
+        doc = nlp(sent)
+        ner_count = len([ent for ent in doc.ents])
+        named_entity_counts.append([ner_count])
+    named_entity_counts = np.array(named_entity_counts)
+
+    features = np.hstack([tfidf_matrix, sentence_lengths, sentence_positions, named_entity_counts])
+    features = normalize(features, axis=0)
+
+    return features
