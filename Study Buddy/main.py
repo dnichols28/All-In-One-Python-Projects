@@ -100,4 +100,6 @@ def start_study_buddy():
         else:
             print(give_feedback(user_input))
 
-
+# Run chatbot
+if __name__ == "__main__":
+    start_study_buddy()
