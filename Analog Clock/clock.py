@@ -50,3 +50,16 @@ for hand in [second_hand, minute_hand, hour_hand]:
     hand.penup()
     hand.goto(0, 0)
     hand.pendown()
+
+def update_hand(hand, length, angle, color):
+    hand.reset()
+    hand.hideturtle()
+    hand.speed(0)
+    hand.color(color)
+    hand.pensize(3 if color != "red" else 2)
+    hand.penup()
+    hand.goto(0, 0)
+    hand.setheading(90)  # Point upwards
+    hand.right(angle)
+    hand.pendown()
+    hand.forward(length)
