@@ -8,3 +8,31 @@ screen.bgcolor("black")
 screen.title("Real-Time Analog Wall Clock")
 screen.setup(width=600, height=600)
 screen.tracer(0)
+
+def draw_clock_face():
+    frame = turtle.Turtle()
+    frame.hideturtle()
+    frame.speed(0)
+    frame.color("white")
+    frame.pensize(5)
+
+    # Draw outer circle
+    frame.penup()
+    frame.goto(0, -250)
+    frame.pendown()
+    frame.circle(250)
+
+    # Draw hour markings (numbers)
+    frame.penup()
+    frame.color("cyan")
+    for hour in range(1, 13):
+        angle = 30 * hour
+        x = 200 * turtle.cos(turtle.radians(angle - 90))
+        y = 200 * turtle.sin(turtle.radians(angle - 90))
+        frame.goto(x, y)
+        frame.write(str(hour), align="center", font=("Arial", 18, "bold"))
+
+    # AM/PM Indicator position
+    frame.goto(0, 180)
+    frame.color("white")
+    frame.write("AM/PM", align="center", font=("Arial", 12, "italic"))
