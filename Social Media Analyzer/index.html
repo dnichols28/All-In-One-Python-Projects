@@ -1,0 +1,32 @@
+<!-- Section 6: HTML Template (templates/index.html) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Twitter Sentiment Analyzer</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .tweet { border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 8px; }
+        .positive { background-color: #d4edda; }
+        .negative { background-color: #f8d7da; }
+        .neutral { background-color: #fff3cd; }
+    </style>
+</head>
+<body>
+    <h1>🐦 Twitter Sentiment Analyzer</h1>
+    <form method="post">
+        <label for="username">Enter Twitter Username:</label>
+        <input type="text" name="username" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if username %}
+        <h2>Results for @{{ username }}</h2>
+        {% for tweet in tweets %}
+            <div class="tweet {{ tweet.sentiment.split()[0].lower() }}">
+                <p>{{ tweet.text }}</p>
+                <p><strong>Sentiment:</strong> {{ tweet.sentiment }} (Score: {{ tweet.polarity }})</p>
+            </div>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
