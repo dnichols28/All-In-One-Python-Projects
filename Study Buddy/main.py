@@ -63,3 +63,10 @@ def quiz_student(subject):
         question, answer = random.choice(list(flashcards[subject].items()))
         return question, answer
     return None, None
+# Section 6: Personalized Study Feedback
+def give_feedback(user_input):
+    """Basic grammar feedback to improve clarity."""
+    blob = TextBlob(user_input)
+    if blob.detect_language() == "en" and len(blob.correct().words) < len(blob.words):
+        return f"✍️ Suggestion: Did you mean '{blob.correct()}'?"
+    return "✅ Your input looks good!"
