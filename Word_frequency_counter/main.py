@@ -37,14 +37,19 @@ def find_words_frequency(file_path, choice):
             if stopword in word_frequency:
                 del word_frequency[stopword]
         most_common_words = word_frequency.most_common(10)
+
+            # Print in tabular format
+        print(f"{'Word':<15} {'Count':<5}")
+        print("-" * 20)
+        for word, count in most_common_words:
+            print(f"{word:<15} {count:<5}")
     else:   
         most_common_words = word_frequency.most_common(10)
-
-    # Print in tabular format
-    print(f"{'Word':<15} {'Count':<5}")
-    print("-" * 20)
-    for word, count in most_common_words:
-        print(f"{word:<15} {count:<5}")
+        # Print in tabular format
+        print(f"{'Word':<15} {'Count':<5}")
+        print("-" * 20)
+        for word, count in most_common_words:
+            print(f"{word:<15} {count:<5}")
 
 def main():
     file_path = input("Enter the path of file : ")
