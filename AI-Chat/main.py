@@ -44,3 +44,12 @@ def generate_response(user_input, target_language="English"):
 
     return f"AI: {ai_response}\n\n💡 Cultural Tip: {culture_tip}\n🔑 Keywords: {', '.join(keywords)}"
 
+def provide_feedback(user_input, target_language):
+    """Give feedback on correctness and suggest improvements."""
+    if target_language == "Spanish" and "gracias" not in user_input.lower():
+        return "Try adding 'gracias' (thank you) to sound more polite."
+    elif target_language == "English" and "please" not in user_input.lower():
+        return "In English, adding 'please' makes requests sound more polite."
+    else:
+        return "Great job! Your sentence sounds natural."
+    
