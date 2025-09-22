@@ -9,3 +9,11 @@ FONT_TITLE = ("Helvetica", 14, "bold")
 FONT_TEXT = ("Courier", 10)
 WINDOW_WIDTH = 300
 WINDOW_HEIGHT = 150
+
+def create_main_window():
+    window = tk.Tk()
+    window.title(APP_TITLE)
+    window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
+    window.configure(bg=MAIN_BG_COLOR)
+
+    return window
