@@ -79,3 +79,6 @@ def start_conversation():
         print(response)
         print(f"📝 Feedback: {feedback}\n")
 
+# Section 7: Run Program
+if __name__ == "__main__":
+    start_conversation()
