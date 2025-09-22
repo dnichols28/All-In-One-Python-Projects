@@ -63,3 +63,32 @@ def update_hand(hand, length, angle, color):
     hand.right(angle)
     hand.pendown()
     hand.forward(length)
+
+def update_second_hand():
+    while True:
+        now = datetime.now()
+        second = now.second
+        angle = 6 * second  # 360° / 60s
+        update_hand(second_hand, 120, angle, "red")
+        screen.update()
+        time.sleep(1)
+
+def update_minute_hand():
+    while True:
+        now = datetime.now()
+        minute = now.minute
+        second = now.second
+        angle = 6 * minute + 0.1 * second  # Smooth transition
+        update_hand(minute_hand, 100, angle, "blue")
+        screen.update()
+        time.sleep(1)
+
+def update_hour_hand():
+    while True:
+        now = datetime.now()
+        hour = now.hour % 12
+        minute = now.minute
+        angle = 30 * hour + 0.5 * minute  # 360° / 12hr
+        update_hand(hour_hand, 70, angle, "green")
+        screen.update()
+        time.sleep(1)
