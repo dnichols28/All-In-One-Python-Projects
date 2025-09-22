@@ -31,3 +31,16 @@ def detect_language_preference(user_input):
     if re.search(r"(español|Spanish|hola)", user_input, re.IGNORECASE):
         return "Spanish"
     return "English"
+
+def generate_response(user_input, target_language="English"):
+    # Extract keywords
+    keywords = extract_keywords(user_input)
+
+    # Generate AI-based response
+    ai_response = chatbot(user_input, max_length=60, num_return_sequences=1)[0]['generated_text']
+
+    # Blend cultural insights
+    culture_tip = learning_data["culture"][target_language]
+
+    return f"AI: {ai_response}\n\n💡 Cultural Tip: {culture_tip}\n🔑 Keywords: {', '.join(keywords)}"
+
