@@ -62,3 +62,12 @@ def summarize_text(text, num_clusters=5, num_sentences=5):
     summary_sentences = select_summary_sentences(sentences, features, labels, centers, num_sentences)
     return summary_sentences
 
+if __name__ == "__main__":
+    print("Enter/paste your text below (end with Ctrl+D on Unix or Ctrl+Z on Windows):")
+    import sys
+    input_text = sys.stdin.read()
+
+    summary = summarize_text(input_text, num_clusters=5, num_sentences=5)
+    print("\n--- Summary ---\n")
+    for sent in summary:
+        print(f"- {sent}")
