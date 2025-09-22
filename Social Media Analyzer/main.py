@@ -27,3 +27,20 @@ def analyze_sentiment(text):
     else:
         sentiment = "Neutral 😐"
     return polarity, sentiment
+
+# Section 4: Fetch User Tweets
+def get_tweets(username, count=10):
+    """Fetch recent tweets from a given username."""
+    try:
+        tweets = api.user_timeline(screen_name=username, count=count, tweet_mode="extended")
+        tweet_data = []
+        for tweet in tweets:
+            polarity, sentiment = analyze_sentiment(tweet.full_text)
+            tweet_data.append({
+                "text": tweet.full_text,
+                "polarity": round(polarity, 2),
+                "sentiment": sentiment
+            })
+        return tweet_data
+    except Exception as e:
+        return [{"text": f"Error fetching tweets: {e}", "polarity": 0, "sentiment": "N/A"}]
