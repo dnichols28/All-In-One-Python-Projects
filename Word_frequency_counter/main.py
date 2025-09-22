@@ -6,6 +6,10 @@ import os
 import os
 
 def load_stopwords(path: str | None = None):
+    '''
+    This function loads stopwords from a specified file. If no path is provided,
+    it defaults to 'stopwords.txt' in the same directory as this script.
+    '''
     # If no path provided, look for stopwords.txt in the same directory as this script
     base = os.path.dirname(__file__)            # directory containing main.py
     file_path = path or os.path.join(base, 'stopwords.txt')
@@ -16,7 +20,7 @@ def load_stopwords(path: str | None = None):
     with open(file_path, 'r', encoding='utf-8') as f:
         return {line.strip().lower() for line in f if line.strip()}
 
-def find_words_frequency(file_path):
+def find_words_frequency(file_path, choice):
     '''
     This script takes the path of the text file to be processed as input
     and prints the top ten words and also prints their counts in the given text file.
@@ -27,6 +31,7 @@ def find_words_frequency(file_path):
     # Use `regex`'s findall function
     all_words = re.findall(r'\b\p{L}+\b', text)
     word_frequency = Counter(all_words)
+    stopwords = load_stopwords()
     most_common_words = word_frequency.most_common(10)
 
     # Print in tabular format
@@ -36,9 +41,9 @@ def find_words_frequency(file_path):
         print(f"{word:<15} {count:<5}")
 
 def main():
-    print(load_stopwords())
-    # file_path = input("Enter the path of file : ")
-    # find_words_frequency(file_path)
+    file_path = input("Enter the path of file : ")
+    choice = input("Do you want word frequency excluding stopwords? (y/n): ").strip().lower()
+    find_words_frequency(file_path, choice)
 
 if __name__ == "__main__":
     main()
