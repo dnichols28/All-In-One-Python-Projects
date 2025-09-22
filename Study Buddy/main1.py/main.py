@@ -88,3 +88,107 @@ def train_or_load_model():
         return model
 
 model = train_or_load_model()
+# Section 2: GPS ingestion + map-matching + feature extraction
+
+def find_nearest_segment(lat, lon, segments=SEGMENTS):
+    """Find the nearest road segment (simple map-matching by proximity)."""
+    best = None
+    best_dist = float("inf")
+    for seg in segments:
+        d = haversine_meters(lat, lon, seg["lat"], seg["lon"])
+        if d < best_dist:
+            best_dist = d
+            best = seg
+    return best, best_dist
+
+def extract_features_from_gps(gps_point, segments=SEGMENTS):
+    """
+    gps_point: dict with keys {lat, lon, speed_mps (optional), timestamp (datetime)}
+    Returns a feature vector compatible with training.
+    """
+    seg, dist = find_nearest_segment(gps_point["lat"], gps_point["lon"], segments)
+    hour = gps_point["timestamp"].hour
+    dow = gps_point["timestamp"].weekday()
+    # If device reports speed, use it; otherwise estimate speed from previous points (not implemented here).
+    avg_speed_mps = gps_point.get("speed_mps", None)
+    # If no speed, set to -1 to indicate missing (model trained with some speed variations, though)
+    if avg_speed_mps is None:
+        # fallback: use typical speed based on time of day heuristic
+        if 7 <= hour <= 9 or 16 <= hour <= 18:
+            avg_speed_mps = 6.0  # slower in rush hour (m/s ~21.6 km/h)
+        else:
+            avg_speed_mps = 12.0  # m/s ~43.2 km/h
+    # incident placeholder: if distance from segment center > threshold maybe it's off-route; we set 0
+    incident = 0
+    # segment length placeholder: use prior synthetic average per segment (or fixed)
+    seg_length_m = 400.0
+    features = {
+        "segment_id": seg["id"],
+        "hour": hour,
+        "dow": dow,
+        "incident": incident,
+        "seg_length_m": seg_length_m,
+        "avg_speed_mps": avg_speed_mps,
+        "distance_to_segment_m": dist
+    }
+    return features
+# Section 3: Real-time loop that ingests GPS points and produces live traffic updates
+
+def simulate_gps_stream(n_points=50, route_center=(40.75, -73.98), jitter=0.01):
+    """Yield synthetic GPS points along a route near route_center for demo."""
+    lat0, lon0 = route_center
+    for i in range(n_points):
+        # small random walk around center
+        lat = lat0 + random.uniform(-jitter, jitter)
+        lon = lon0 + random.uniform(-jitter, jitter)
+        # simulate speed varying by time of day / random
+        now = datetime.now()
+        hour = now.hour
+        if 7 <= hour <= 9 or 16 <= hour <= 18:
+            speed = random.uniform(3.0, 10.0)  # m/s (slower)
+        else:
+            speed = random.uniform(8.0, 16.0)  # m/s
+        yield {"lat": lat, "lon": lon, "speed_mps": speed, "timestamp": now}
+        time.sleep(0.2)  # short pause to simulate streaming (adjust or remove in real system)
+
+def predict_travel_time(features, trained_model=model):
+    """Return predicted travel time in seconds and a congestion label."""
+    X = np.array([[features["segment_id"], features["hour"], features["dow"],
+                   features["incident"], features["seg_length_m"], features["avg_speed_mps"]]])
+    pred_s = float(trained_model.predict(X)[0])
+    # Define simple congestion thresholds (customize)
+    if pred_s > 80:
+        label = "Heavy Congestion"
+    elif pred_s > 45:
+        label = "Moderate Congestion"
+    else:
+        label = "Free Flow"
+    return pred_s, label
+
+def run_real_time_monitoring(gps_source, model=model):
+    print("Starting real-time traffic monitor. Ctrl+C to stop.\n")
+    try:
+        for gps_point in gps_source:
+            features = extract_features_from_gps(gps_point)
+            pred_time_s, congestion_label = predict_travel_time(features, model)
+            seg_id = features["segment_id"]
+            dist_m = features["distance_to_segment_m"]
+            now = gps_point["timestamp"].strftime("%Y-%m-%d %H:%M:%S")
+            # Basic textual dashboard
+            print(f"[{now}] Segment {seg_id} | Dist to seg: {dist_m:.0f} m | Speed: {gps_point['speed_mps']:.1f} m/s")
+            print(f"   Predicted travel time: {pred_time_s:.1f} s → {congestion_label}")
+            # Simple alert rules
+            if congestion_label == "Heavy Congestion":
+                print("   ⚠️ ALERT: Heavy congestion detected — consider rerouting or delaying trip.")
+            elif congestion_label == "Moderate Congestion":
+                print("   ℹ️ Moderate congestion; expect delays.")
+            else:
+                print("   ✅ Traffic is flowing smoothly.")
+            print("-" * 60)
+    except KeyboardInterrupt:
+        print("Real-time monitoring stopped by user.")
+
+if __name__ == "__main__":
+    # For a demo run we use the simulated GPS stream. Replace simulate_gps_stream(...) with your real feed.
+    gps_feed = simulate_gps_stream(n_points=80)
+    run_real_time_monitoring(gps_feed)
