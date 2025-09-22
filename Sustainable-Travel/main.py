@@ -34,3 +34,25 @@ def calculate_emissions(option):
     emission = emissions_per_km.get(mode, 0.1) * distance
     return round(emission, 2)
 
+def recommend_sustainable_option(travel_data):
+    """
+    Uses a simple ML model to recommend the most sustainable travel mode.
+    """
+    # Features: [duration, distance_km]
+    X = np.array([
+        [120, 800],   # flight
+        [300, 850],   # train
+        [420, 860],   # bus
+    ])
+    y = ['no', 'yes', 'yes']  # "yes" if sustainable
+
+    model = RandomForestClassifier()
+    model.fit(X, y)
+
+    test_data = [[opt['duration'], opt['distance_km']] for opt in travel_data]
+    predictions = model.predict(test_data)
+
+    for i, option in enumerate(travel_data):
+        option["sustainable"] = predictions[i]
+    return travel_data
+
