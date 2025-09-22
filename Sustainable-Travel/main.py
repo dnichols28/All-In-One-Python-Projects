@@ -85,3 +85,5 @@ def enrich_options(options):
     for opt in options:
         opt["estimated_cost_usd"] = estimate_cost(opt["mode"], opt["distance_km"])
     return options
+if __name__ == "__main__":
+    app.run(debug=True)
