@@ -7,3 +7,15 @@ import json
 
 app = Flask(__name__)
 app.config['JSON_SORT_KEYS'] = False
+
+def fetch_travel_options(origin, destination):
+    """
+    Simulate integration with a travel API like Google Maps or Rome2Rio.
+    Real implementation would use their SDK or HTTP API.
+    """
+    # Mocked travel options
+    return [
+        {"mode": "flight", "duration": 120, "distance_km": 800},
+        {"mode": "train", "duration": 300, "distance_km": 850},
+        {"mode": "bus", "duration": 420, "distance_km": 860},
+    ]
