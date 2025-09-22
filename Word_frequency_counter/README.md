@@ -22,7 +22,8 @@ A simple python script that counts the number of words in a given text document 
 
 1. Clone the repository
 2. Navigate to the project folder
-3. Run the command :
+3. Open terminal and run "pip install regex"
+4. Run the command :
 
 ```python
 python3 main.py
