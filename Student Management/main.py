@@ -105,3 +105,20 @@ def delete_student():
     df = df[df["Roll No"] != roll]
     save_data(df)
     messagebox.showinfo("Deleted", f"Student Roll No {roll} has been deleted.")
+def search_student():
+    df = load_data()
+    choice = simpledialog.askstring("Search", "Search by 'roll' or 'name'?")
+    if choice == "roll":
+        roll = simpledialog.askinteger("Input", "Enter roll number:")
+        result = df[df["Roll No"] == roll]
+    elif choice == "name":
+        name = simpledialog.askstring("Input", "Enter name:")
+        result = df[df["Name"].str.lower() == name.lower()]
+    else:
+        messagebox.showerror("Error", "Invalid choice.")
+        return
+
+    if result.empty:
+        messagebox.showinfo("No Result", "No student found.")
+    else:
+        messagebox.showinfo("Result", result.to_string(index=False))
