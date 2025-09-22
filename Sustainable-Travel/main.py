@@ -56,3 +56,24 @@ def recommend_sustainable_option(travel_data):
         option["sustainable"] = predictions[i]
     return travel_data
 
+@app.route('/api/plan', methods=['POST'])
+def plan_trip():
+    data = request.json
+    origin = data.get("origin")
+    destination = data.get("destination")
+
+    if not origin or not destination:
+        return jsonify({"error": "Missing origin or destination"}), 400
+
+    options = fetch_travel_options(origin, destination)
+    
+    for opt in options:
+        opt["emissions_kg"] = calculate_emissions(opt)
+
+    recommended = recommend_sustainable_option(options)
+
+    return jsonify({
+        "origin": origin,
+        "destination": destination,
+        "options": recommended
+    })
