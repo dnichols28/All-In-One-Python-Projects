@@ -36,7 +36,7 @@ def find_words_frequency(file_path):
         print(f"{word:<15} {count:<5}")
 
 def main():
-    load_stopwords()
+    print(load_stopwords())
     # file_path = input("Enter the path of file : ")
     # find_words_frequency(file_path)
 
