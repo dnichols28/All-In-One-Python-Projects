@@ -51,3 +51,14 @@ def select_summary_sentences(sentences, features, labels, centers, num_sentences
     # Sort selected sentences in original order
     summary.sort()
     return [s for i, s in summary[:num_sentences]]
+
+def summarize_text(text, num_clusters=5, num_sentences=5):
+    sentences = preprocess_text(text)
+    if len(sentences) <= num_sentences:
+        return sentences  # short input fallback
+
+    features = extract_features(sentences)
+    labels, centers = cluster_sentences(features, num_clusters)
+    summary_sentences = select_summary_sentences(sentences, features, labels, centers, num_sentences)
+    return summary_sentences
+
