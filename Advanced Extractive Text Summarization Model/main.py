@@ -30,3 +30,8 @@ def extract_features(sentences):
     features = normalize(features, axis=0)
 
     return features
+
+def cluster_sentences(features, num_clusters=5):
+    kmeans = KMeans(n_clusters=num_clusters, random_state=42, n_init=10)
+    kmeans.fit(features)
+    return kmeans.labels_, kmeans.cluster_centers_
