@@ -1,4 +1,4 @@
 import random
+import re
 import spacy
-from textblob import TextBlob
-from flask import Flask, request, jsonify
+from transformers import pipeline
