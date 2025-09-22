@@ -47,4 +47,22 @@ def show_calendar(year_str):
 
     cal_label = tk.Label(cal_window, text=cal_content, font=FONT_TEXT, bg=CALENDAR_BG_COLOR, justify="left")
     cal_label.pack(padx=10, pady=10, anchor="nw")
+    cal_window.grid_rowconfigure(0, weight=1)
+    cal_window.grid_columnconfigure(0, weight=1)
+
+    # Add a scrollbar if needed
+    canvas = tk.Canvas(cal_window, bg=CALENDAR_BG_COLOR)
+    scrollbar = tk.Scrollbar(cal_window, command=canvas.yview)
+    canvas.configure(yscrollcommand=scrollbar.set)
+
+    frame = tk.Frame(canvas, bg=CALENDAR_BG_COLOR)
+    canvas.create_window((0, 0), window=frame, anchor="nw")
+
+    tk.Label(frame, text=cal_content, font=FONT_TEXT, bg=CALENDAR_BG_COLOR, justify="left").pack(anchor="nw", padx=10, pady=10)
+
+    canvas.pack(side="left", fill="both", expand=True)
+    scrollbar.pack(side="right", fill="y")
+
+    frame.update_idletasks()
+    canvas.config(scrollregion=canvas.bbox("all"))
 
