@@ -35,3 +35,19 @@ def cluster_sentences(features, num_clusters=5):
     kmeans = KMeans(n_clusters=num_clusters, random_state=42, n_init=10)
     kmeans.fit(features)
     return kmeans.labels_, kmeans.cluster_centers_
+
+def select_summary_sentences(sentences, features, labels, centers, num_sentences=5):
+    summary = []
+    for cluster_id in range(np.max(labels) + 1):
+        cluster_indices = np.where(labels == cluster_id)[0]
+        cluster_features = features[cluster_indices]
+        cluster_center = centers[cluster_id]
+
+        # Rank sentences in cluster by distance to center
+        distances = np.linalg.norm(cluster_features - cluster_center, axis=1)
+        top_idx = cluster_indices[np.argmin(distances)]
+        summary.append((top_idx, sentences[top_idx]))
+
+    # Sort selected sentences in original order
+    summary.sort()
+    return [s for i, s in summary[:num_sentences]]
