@@ -41,3 +41,10 @@ def detect_subject(text):
     elif any(k in keywords for k in ["war", "president", "history", "revolution"]):
         return "history"
     return None
+# Section 4: Revision Helper
+def provide_notes(subject):
+    """Give study notes or summaries for a subject."""
+    if subject in notes:
+        summary = summarizer(notes[subject], max_length=50, min_length=20, do_sample=False)
+        return f"📘 Notes on {subject.capitalize()}:\n{summary[0]['summary_text']}"
+    return "Sorry, I don't have notes on that subject yet."
