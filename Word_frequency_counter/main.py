@@ -1,8 +1,18 @@
 import regex as re
 from collections import Counter
+import os
 
-def load_stopwords():
-    file_path = 'https://gist.github.com/sebleier/554280'
+
+import os
+
+def load_stopwords(path: str | None = None):
+    # If no path provided, look for stopwords.txt in the same directory as this script
+    base = os.path.dirname(__file__)            # directory containing main.py
+    file_path = path or os.path.join(base, 'stopwords.txt')
+
+    if not os.path.isfile(file_path):
+        raise FileNotFoundError(f"Stopwords file not found: {file_path}")
+
     with open(file_path, 'r', encoding='utf-8') as f:
         return {line.strip().lower() for line in f if line.strip()}
 
@@ -26,7 +36,7 @@ def find_words_frequency(file_path):
         print(f"{word:<15} {count:<5}")
 
 def main():
-    print(load_stopwords())
+    load_stopwords()
     # file_path = input("Enter the path of file : ")
     # find_words_frequency(file_path)
 
