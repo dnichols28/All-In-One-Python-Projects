@@ -1,10 +1,10 @@
 import regex as re
 from collections import Counter
 
-def load_stopwords(https://gist.github.com/sebleier/554280):
-    with open(file_path, 'r', encoding='utf-8') as file:
-        stopwords = {line.strip().lower() for line in file}
-    return stopwords
+def load_stopwords():
+    file_path = 'https://gist.github.com/sebleier/554280'
+    with open(file_path, 'r', encoding='utf-8') as f:
+        return {line.strip().lower() for line in f if line.strip()}
 
 def find_words_frequency(file_path):
     '''
@@ -17,7 +17,6 @@ def find_words_frequency(file_path):
     # Use `regex`'s findall function
     all_words = re.findall(r'\b\p{L}+\b', text)
     word_frequency = Counter(all_words)
-    most_common_without_stopwords =
     most_common_words = word_frequency.most_common(10)
 
     # Print in tabular format
@@ -27,8 +26,9 @@ def find_words_frequency(file_path):
         print(f"{word:<15} {count:<5}")
 
 def main():
-    file_path = input("Enter the path of file : ")
-    find_words_frequency(file_path)
+    print(load_stopwords())
+    # file_path = input("Enter the path of file : ")
+    # find_words_frequency(file_path)
 
 if __name__ == "__main__":
     main()
