@@ -44,3 +44,12 @@ def get_tweets(username, count=10):
         return tweet_data
     except Exception as e:
         return [{"text": f"Error fetching tweets: {e}", "polarity": 0, "sentiment": "N/A"}]
+# Section 5: Flask Routes
+@app.route("/", methods=["GET", "POST"])
+def home():
+    tweets = []
+    username = ""
+    if request.method == "POST":
+        username = request.form["username"]
+        tweets = get_tweets(username, count=10)
+    return render_template("index.html", tweets=tweets, username=username)
