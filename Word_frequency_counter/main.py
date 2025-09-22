@@ -32,7 +32,13 @@ def find_words_frequency(file_path, choice):
     all_words = re.findall(r'\b\p{L}+\b', text)
     word_frequency = Counter(all_words)
     stopwords = load_stopwords()
-    most_common_words = word_frequency.most_common(10)
+    if choice == 'y':
+        for stopword in stopwords:
+            if stopword in word_frequency:
+                del word_frequency[stopword]
+        most_common_words = word_frequency.most_common(10)
+    else:   
+        most_common_words = word_frequency.most_common(10)
 
     # Print in tabular format
     print(f"{'Word':<15} {'Count':<5}")
