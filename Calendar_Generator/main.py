@@ -31,3 +31,20 @@ def create_widgets(main_window):
     exit_button = tk.Button(main_window, text="Exit", command=main_window.destroy)
     exit_button.pack(pady=5)
 
+def show_calendar(year_str):
+    if not is_valid_year(year_str):
+        messagebox.showerror("Invalid Input", "Please enter a valid year between 1 and 9999.")
+        return
+
+    year = int(year_str)
+    cal_content = calendar.TextCalendar().formatyear(year)
+
+    # Create new window
+    cal_window = tk.Toplevel()
+    cal_window.title(f"Calendar for {year}")
+    cal_window.configure(bg=CALENDAR_BG_COLOR)
+    cal_window.geometry("600x700")
+
+    cal_label = tk.Label(cal_window, text=cal_content, font=FONT_TEXT, bg=CALENDAR_BG_COLOR, justify="left")
+    cal_label.pack(padx=10, pady=10, anchor="nw")
+
