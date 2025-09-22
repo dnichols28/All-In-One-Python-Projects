@@ -77,3 +77,11 @@ def plan_trip():
         "destination": destination,
         "options": recommended
     })
+def estimate_cost(mode, distance):
+    rates = {"flight": 0.15, "train": 0.10, "bus": 0.07}
+    return round(rates.get(mode, 0.1) * distance, 2)
+
+def enrich_options(options):
+    for opt in options:
+        opt["estimated_cost_usd"] = estimate_cost(opt["mode"], opt["distance_km"])
+    return options
