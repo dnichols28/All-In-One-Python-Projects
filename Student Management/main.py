@@ -76,3 +76,32 @@ def add_student():
     df = pd.concat([df, new_student], ignore_index=True)
     save_data(df)
     messagebox.showinfo("Success", f"Student added with Roll No: {new_roll}")
+def update_student():
+    df = load_data()
+    roll = simpledialog.askinteger("Input", "Enter roll number to update:")
+    if roll not in df["Roll No"].values:
+        messagebox.showerror("Error", "Roll number not found.")
+        return
+
+    index = df[df["Roll No"] == roll].index[0]
+    address = simpledialog.askstring("Input", "Enter new address:")
+    dob = simpledialog.askstring("Input", "Enter new date of birth (YYYY-MM-DD):")
+
+    if address:
+        df.at[index, "Address"] = address
+    if dob:
+        df.at[index, "DOB"] = dob
+
+    save_data(df)
+    messagebox.showinfo("Success", f"Student Roll No {roll} updated.")
+
+def delete_student():
+    df = load_data()
+    roll = simpledialog.askinteger("Input", "Enter roll number to delete:")
+    if roll not in df["Roll No"].values:
+        messagebox.showerror("Error", "Roll number not found.")
+        return
+
+    df = df[df["Roll No"] != roll]
+    save_data(df)
+    messagebox.showinfo("Deleted", f"Student Roll No {roll} has been deleted.")
