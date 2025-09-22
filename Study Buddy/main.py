@@ -24,3 +24,20 @@ flashcards = {
     "science": {"What gas do plants release during photosynthesis?": "Oxygen"},
     "history": {"Who was the first president of the USA?": "George Washington"}
 }
+
+# Section 3: NLP Utilities
+def extract_keywords(text):
+    """Extract keywords from user input."""
+    doc = nlp(text)
+    return [token.text.lower() for token in doc if token.pos_ in ["NOUN", "PROPN"]]
+
+def detect_subject(text):
+    """Guess subject (math, science, history) based on keywords."""
+    keywords = extract_keywords(text)
+    if any(k in keywords for k in ["equation", "algebra", "math", "formula"]):
+        return "math"
+    elif any(k in keywords for k in ["plant", "photosynthesis", "science", "gas"]):
+        return "science"
+    elif any(k in keywords for k in ["war", "president", "history", "revolution"]):
+        return "history"
+    return None
