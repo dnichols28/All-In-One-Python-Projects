@@ -122,3 +122,21 @@ def search_student():
         messagebox.showinfo("No Result", "No student found.")
     else:
         messagebox.showinfo("Result", result.to_string(index=False))
+def open_main_window():
+    root = tk.Tk()
+    root.title("Student Management System")
+    root.geometry("400x400")
+
+    tk.Label(root, text="Student Management", font=("Arial", 16)).pack(pady=10)
+
+    tk.Button(root, text="Add Student", width=30, command=add_student).pack(pady=5)
+    tk.Button(root, text="Update Student Info", width=30, command=update_student).pack(pady=5)
+    tk.Button(root, text="Delete Student", width=30, command=delete_student).pack(pady=5)
+    tk.Button(root, text="Search Student", width=30, command=search_student).pack(pady=5)
+    tk.Button(root, text="Exit", width=30, command=root.destroy).pack(pady=20)
+
+    root.mainloop()
+
+# Start the program
+if __name__ == "__main__":
+    login_screen()
