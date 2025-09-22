@@ -53,3 +53,5 @@ def home():
         username = request.form["username"]
         tweets = get_tweets(username, count=10)
     return render_template("index.html", tweets=tweets, username=username)
+if __name__ == "__main__":
+    app.run(debug=True)
