@@ -71,4 +71,6 @@ def main():
     create_widgets(main_window)
     main_window.mainloop()
 
+if __name__ == "__main__":
+    main()
 
